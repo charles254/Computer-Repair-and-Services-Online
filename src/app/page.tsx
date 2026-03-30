@@ -6,6 +6,7 @@ import { MapPin, ShieldCheck, Zap } from "lucide-react";
 import LocationSearch from "@/components/locations/LocationSearch";
 import RecentRepairsTicker from "@/components/social-proof/RecentRepairsTicker";
 import TechPointPromise from "@/components/trust/TechPointPromise";
+import JSONLD from "@/components/seo/JSONLD";
 import LiveStatsCounter from "@/components/social-proof/LiveStatsCounter";
 import FeaturedLocations from "@/components/locations/FeaturedLocations";
 
@@ -21,6 +22,20 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <JSONLD data={{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TechPoint Kenya",
+        "url": "https://techpoint.co.ke",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://techpoint.co.ke/locations?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }} />
       <RecentRepairsTicker sampleLocations={sampleLocations} />
       {/* Hero Section */}
       <section className="bg-white py-24 px-6 overflow-hidden relative">

@@ -83,13 +83,26 @@ export default function RootLayout({
           <JSONLD data={{
             "@context": "https://schema.org",
             "@type": "Organization",
+            "@id": "https://techpoint.co.ke/#organization",
             "name": "TechPoint Kenya",
+            "description": "Kenya's leading computer repair platform with 660+ certified service points. Professional laptop, MacBook, and desktop repairs with 90-day warranty.",
             "url": "https://techpoint.co.ke",
-            "logo": "https://techpoint.co.ke/logo.png",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://techpoint.co.ke/logo.png",
+              "width": 512,
+              "height": 512
+            },
+            "image": "https://techpoint.co.ke/images/laptop-repair.png",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Kenya"
+            },
             "contactPoint": {
               "@type": "ContactPoint",
               "telephone": "+254700000000",
-              "contactType": "customer service"
+              "contactType": "customer service",
+              "availableLanguage": ["English", "Swahili"]
             },
             "sameAs": [
               "https://facebook.com/techpointke",
@@ -154,6 +167,7 @@ export default function RootLayout({
               <div>
                 <h4 className="font-bold mb-6 text-lg">Quick Links</h4>
                 <ul className="space-y-4 text-gray-400">
+                  <li><Link href="/about" className="hover:text-white transition-colors flex items-center gap-2"><svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>About Us</Link></li>
                   <li><Link href="/sustainability" className="hover:text-white transition-colors flex items-center gap-2"><svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path d="M12 3c-1.2 0-5 4-5 8 0 3.5 2.2 6 5 6s5-2.5 5-6c0-4-3.8-8-5-8z" /><path d="M12 17v4m-3-2h6" /></svg>Sustainability</Link></li>
                   <li><Link href="/careers" className="hover:text-white transition-colors flex items-center gap-2"><svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" /></svg>Careers</Link></li>
                   <li><Link href="/locations" className="hover:text-white transition-colors flex items-center gap-2"><svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>Locations</Link></li>

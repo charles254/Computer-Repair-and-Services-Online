@@ -76,16 +76,24 @@ export default function ContactPage() {
 
                <div className="p-10 bg-gray-50 rounded-[3rem] border border-gray-100 shadow-xl">
                   <h3 className="text-2xl font-black text-secondary mb-6">Send a Message</h3>
-                  <form className="space-y-6">
+                  <form action="mailto:help@techpoint.co.ke" method="POST" encType="text/plain" className="space-y-6">
                      <div className="space-y-2">
                         <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Full Name</label>
-                        <input type="text" className="w-full bg-white border border-gray-100 rounded-2xl p-4 text-sm focus:outline-primary font-bold shadow-sm" />
+                        <input name="name" type="text" required className="w-full bg-white border border-gray-100 rounded-2xl p-4 text-sm focus:outline-primary font-bold shadow-sm" placeholder="Your name" />
+                     </div>
+                     <div className="space-y-2">
+                        <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Email Address</label>
+                        <input name="email" type="email" required className="w-full bg-white border border-gray-100 rounded-2xl p-4 text-sm focus:outline-primary font-bold shadow-sm" placeholder="you@example.com" />
+                     </div>
+                     <div className="space-y-2">
+                        <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Phone Number</label>
+                        <input name="phone" type="tel" className="w-full bg-white border border-gray-100 rounded-2xl p-4 text-sm focus:outline-primary font-bold shadow-sm" placeholder="0712 345 678" />
                      </div>
                      <div className="space-y-2">
                         <label className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Message</label>
-                        <textarea rows={4} className="w-full bg-white border border-gray-100 rounded-2xl p-4 text-sm focus:outline-primary font-bold shadow-sm" />
+                        <textarea name="message" rows={4} required className="w-full bg-white border border-gray-100 rounded-2xl p-4 text-sm focus:outline-primary font-bold shadow-sm" placeholder="How can we help?" />
                      </div>
-                     <button className="w-full py-5 bg-primary text-white font-black text-lg rounded-3xl shadow-xl shadow-primary/20 flex items-center justify-center gap-3 hover:scale-[1.02] transition-all">
+                     <button type="submit" className="w-full py-5 bg-primary text-white font-black text-lg rounded-3xl shadow-xl shadow-primary/20 flex items-center justify-center gap-3 hover:scale-[1.02] transition-all">
                         Send Message <Send className="w-5 h-5" />
                      </button>
                   </form>

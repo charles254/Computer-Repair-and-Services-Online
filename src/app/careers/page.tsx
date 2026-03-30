@@ -93,8 +93,8 @@ export default function CareersPage() {
                 <p className="text-gray-400 mt-4 font-bold uppercase text-[10px] tracking-widest">Apply Today • 12 Active Roles</p>
              </div>
              <div className="flex gap-4">
-                <button className="px-6 py-3 bg-gray-100 rounded-xl font-bold text-secondary text-sm hover:bg-gray-200 transition-colors">Filter By City</button>
-                <button className="px-6 py-3 bg-gray-100 rounded-xl font-bold text-secondary text-sm hover:bg-gray-200 transition-colors">Technical Roles</button>
+                <Link href="/contact" className="px-6 py-3 bg-gray-100 rounded-xl font-bold text-secondary text-sm hover:bg-gray-200 transition-colors">All Locations</Link>
+                <Link href="mailto:careers@techpoint.co.ke" className="px-6 py-3 bg-primary/10 text-primary rounded-xl font-bold text-sm hover:bg-primary/20 transition-colors">Send Your CV</Link>
              </div>
           </div>
 
@@ -119,9 +119,9 @@ export default function CareersPage() {
                   </div>
                 </div>
 
-                <button className="bg-gray-50 group-hover:bg-primary text-gray-500 group-hover:text-white px-10 py-5 rounded-2xl font-black transition-all flex items-center gap-2 w-full md:w-auto justify-center">
+                <Link href={`mailto:careers@techpoint.co.ke?subject=Application: ${role.title}&body=Hi TechPoint,%0D%0A%0D%0AI am interested in the ${role.title} position at ${role.location}.%0D%0A%0D%0APlease find my CV attached.`} className="bg-gray-50 group-hover:bg-primary text-gray-500 group-hover:text-white px-10 py-5 rounded-2xl font-black transition-all flex items-center gap-2 w-full md:w-auto justify-center">
                   Apply Now <ArrowRight className="w-5 h-5" />
-                </button>
+                </Link>
               </motion.div>
             ))}
           </div>
@@ -138,9 +138,9 @@ export default function CareersPage() {
                <p className="text-gray-400 text-xl font-medium max-w-2xl mx-auto mb-12 leading-relaxed">
                  Don't have the certifications yet? Join our 3-month mentorship program. Learn from Kenya's top masters and graduate with a guaranteed placement in our network.
                </p>
-               <button className="bg-white text-secondary font-black px-12 py-6 rounded-3xl text-xl hover:scale-105 transition-all shadow-2xl">
+               <Link href="mailto:academy@techpoint.co.ke?subject=TechPoint Academy Application&body=Hi TechPoint,%0D%0A%0D%0AI am interested in joining the next TechPoint Academy cohort.%0D%0A%0D%0APlease send me more details." className="inline-block bg-white text-secondary font-black px-12 py-6 rounded-3xl text-xl hover:scale-105 transition-all shadow-2xl">
                  Join the Next Cohort
-               </button>
+               </Link>
             </div>
          </div>
       </section>
