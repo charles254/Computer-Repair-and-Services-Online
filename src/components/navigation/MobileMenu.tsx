@@ -161,9 +161,9 @@ export default function MobileMenu() {
 
               {/* Bottom CTA */}
               <div className="p-6 border-t border-gray-100 bg-gray-50/50">
-                <button className="w-full bg-primary text-white font-bold py-4 rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center gap-2">
+                <Link href="/quote" onClick={() => setIsOpen(false)} className="w-full bg-primary text-white font-bold py-4 rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center gap-2">
                   Get Free Quote <Search className="w-4 h-4" />
-                </button>
+                </Link>
               </div>
             </motion.div>
           </>

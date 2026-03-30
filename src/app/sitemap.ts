@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/careers',
     '/sustainability',
+    '/privacy',
+    '/terms',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
@@ -67,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Deep links for specific services in each location
   const serviceAtLocationRoutes: any[] = [];
-  const locationServiceSlugs = ['laptop-repair', 'macbook-repair', 'data-recovery', 'os-install'];
+  const locationServiceSlugs = repairSlugs;
   
   locations.forEach((loc) => {
     const countySlug = loc.county.toLowerCase().replace(/ /g, '-');

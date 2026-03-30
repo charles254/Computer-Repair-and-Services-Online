@@ -6,6 +6,7 @@ import BookRepairForm from "@/components/forms/BookRepairForm";
 import StatusChecker from "@/components/repair/StatusChecker";
 import { REPAIR_SERVICES_DATA } from "@/data/services";
 import { Zap, ChevronRight, MapPin } from "lucide-react";
+import JSONLD from "@/components/seo/JSONLD";
 
 interface PageProps {
   params: Promise<{
@@ -84,11 +85,6 @@ export default async function LocationServicePage({ params }: PageProps) {
       "addressRegion": location.county,
       "addressCountry": "KE"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": -1.2921,
-      "longitude": 36.8219
-    },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": [
@@ -102,21 +98,13 @@ export default async function LocationServicePage({ params }: PageProps) {
       "opens": "08:00",
       "closes": "18:00"
     },
-    "priceRange": "KES",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "128"
-    }
+    "priceRange": "KES 500 - KES 50,000"
   };
 
   return (
     <div className="min-h-screen bg-white">
       {/* Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JSONLD data={jsonLd} />
       {/* Hero Section */}
       <section className="relative py-24 px-6 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10"></div>

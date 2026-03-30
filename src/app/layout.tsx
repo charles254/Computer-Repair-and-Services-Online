@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   alternates: {
-    canonical: "/",
+    canonical: "https://techpoint.co.ke/",
   },
   openGraph: {
     title: "TechPoint Kenya | Authorized Computer & MacBook Repair Network",
@@ -147,6 +147,8 @@ export default function RootLayout({
                   <li><Link href="/locations" className="hover:text-white transition-colors">Locations</Link></li>
                   <li><Link href="/status" className="hover:text-white transition-colors">Track Repair</Link></li>
                   <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+                  <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                  <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
                 </ul>
               </div>
               <div>

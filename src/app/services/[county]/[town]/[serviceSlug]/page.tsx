@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const countyName = location?.county || county.replace(/-/g, " ");
 
   return {
-    title: `${service.name} in ${townName}, ${countyName} | TechPoint Kenya`,
+    title: `${service.name} in ${townName}, ${countyName}`,
     description: `Expert ${service.name.toLowerCase()} for all models in ${townName}. ${service.desc} Certified technicians, original parts, and 90-day warranty.`,
     alternates: {
       canonical: `/services/${county}/${town}/${serviceSlug}`,

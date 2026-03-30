@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const capitalizedCounty = countyName.split(' ').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
 
   return {
-    title: `Certified Computer Repair in ${capitalizedCounty} | TechPoint Network`,
+    title: `Certified Computer Repair in ${capitalizedCounty}`,
     description: `Professional laptop, MacBook, and data recovery services across ${capitalizedCounty}. Find your nearest TechPoint certified repair hub in ${capitalizedCounty}.`,
     alternates: {
       canonical: `/services/${county}`,
