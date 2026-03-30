@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B00"/>
+      <stop offset="100%" style="stop-color:#E55A00"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- Laptop body -->
+  <rect x="120" y="140" width="272" height="180" rx="16" fill="none" stroke="white" stroke-width="24"/>
+  <!-- Laptop screen content line -->
+  <line x1="168" y1="200" x2="344" y2="200" stroke="white" stroke-width="12" stroke-linecap="round" opacity="0.4"/>
+  <line x1="168" y1="235" x2="300" y2="235" stroke="white" stroke-width="12" stroke-linecap="round" opacity="0.4"/>
+  <!-- Laptop base/keyboard -->
+  <path d="M80 340 L432 340 L456 380 Q460 392 448 392 L64 392 Q52 392 56 380 Z" fill="white"/>
+  <!-- Wrench overlay (bottom-right) -->
+  <g transform="translate(310, 260) rotate(-45)">
+    <!-- Wrench handle -->
+    <rect x="-12" y="0" width="24" height="100" rx="12" fill="white"/>
+    <!-- Wrench head -->
+    <path d="M-28,-8 L-28,-32 Q-28,-48 -16,-48 L-6,-48 L-6,-8 Z" fill="white"/>
+    <path d="M28,-8 L28,-32 Q28,-48 16,-48 L6,-48 L6,-8 Z" fill="white"/>
+    <!-- Wrench jaw opening -->
+    <rect x="-4" y="-48" width="8" height="40" fill="#E55A00"/>
+  </g>
+</svg>
