@@ -165,7 +165,7 @@ export default async function LocationServicePage({ params }: PageProps) {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {REPAIR_SERVICES_DATA.slice(0, 6).map((service) => (
+            {REPAIR_SERVICES_DATA.map((service) => (
               <Link 
                 key={service.slug} 
                 href={`/services/${county}/${town}/${service.slug}`}

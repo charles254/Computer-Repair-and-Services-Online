@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import locations from "@/data/locations.json";
 import { MapPin, ChevronRight, Globe, ShieldCheck } from "lucide-react";
+import JSONLD from "@/components/seo/JSONLD";
+import { REPAIR_SERVICES_DATA } from "@/data/services";
 
 interface PageProps {
   params: Promise<{
@@ -25,7 +27,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: `Professional laptop, MacBook, and data recovery services across ${capitalizedCounty}. Find your nearest TechPoint certified repair hub in ${capitalizedCounty}.`,
     alternates: {
       canonical: `/services/${county}`,
-    }
+    },
+    openGraph: {
+      title: `Computer Repair Hubs in ${capitalizedCounty}`,
+      description: `Find certified TechPoint repair hubs across ${capitalizedCounty}. Laptop, MacBook, and desktop services with 90-day warranty.`,
+      url: `https://techpoint.co.ke/services/${county}`,
+      siteName: "TechPoint Kenya",
+      locale: "en_KE",
+      type: "website",
+    },
   };
 }
 
@@ -43,6 +53,14 @@ export default async function CountyPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-white">
+      <JSONLD data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://techpoint.co.ke" },
+          { "@type": "ListItem", "position": 2, "name": capitalizedCounty, "item": `https://techpoint.co.ke/services/${county}` }
+        ]
+      }} />
       {/* Hero */}
       <section className="relative py-24 px-6 bg-secondary text-white overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/5 blur-3xl -z-0"></div>
@@ -101,8 +119,27 @@ export default async function CountyPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Network Stats */}
+      {/* Services Available */}
       <section className="py-24 px-6 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-black text-secondary tracking-tighter mb-4">Services Available in {capitalizedCounty}</h2>
+          <p className="text-gray-500 mb-12">All {countyLocations.length} hubs in {capitalizedCounty} offer the following certified repair services.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {REPAIR_SERVICES_DATA.map((service) => (
+              <Link key={service.slug} href={`/repairs/${service.slug}`} className="p-5 bg-gray-50 border border-gray-100 rounded-2xl hover:border-primary hover:shadow-md transition-all group flex items-center justify-between">
+                <div>
+                  <h3 className="font-bold text-secondary group-hover:text-primary transition-colors">{service.name}</h3>
+                  <p className="text-xs text-gray-400 mt-1">{service.priceRange}</p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Network Stats */}
+      <section className="py-24 px-6 bg-gray-50 border-t border-gray-100">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 items-center justify-between">
               <div className="max-w-md">
                  <h4 className="text-3xl font-black text-secondary mb-4 italic leading-tight">Can't find your town?</h4>
